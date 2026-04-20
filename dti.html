@@ -1,0 +1,242 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+<title>EasyBank+ Final</title>
+
+<style>
+body {
+    font-family: Arial;
+    background: #e6f2ff;
+    text-align: center;
+    font-size: 24px;
+}
+
+h1 { font-size: 34px; }
+
+.grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+    padding: 10px;
+}
+
+button {
+    padding: 20px;
+    font-size: 22px;
+    border-radius: 15px;
+    border: none;
+    background: #007BFF;
+    color: white;
+}
+
+.card {
+    background: white;
+    padding: 15px;
+    border-radius: 15px;
+    margin: 10px;
+}
+
+img {
+    width: 70px;
+}
+
+#screen {
+    margin-top: 20px;
+}
+</style>
+
+</head>
+
+<body>
+
+<h1 id="title">Easy banking 👩🏻‍🦳</h1>
+
+<select onchange="changeLang(this.value)">
+<option value="en">English</option>
+<option value="te">తెలుగు</option>
+<option value="hi">हिन्दी</option>
+</select>
+
+<div id="mainMenu" class="grid">
+
+<button onclick="openPayment()">💳 <br><span id="pay"></span></button>
+
+<button onclick="voiceAI()">🎤 <br><span id="voice"></span></button>
+
+<button onclick="call()">📞 <br><span id="call"></span></button>
+
+<button onclick="sos()">🆘 <br><span id="sos"></span></button>
+
+<button onclick="youtube()">▶️ <br><span id="yt"></span></button>
+
+<button onclick="doctor()">👨‍⚕️ <br><span id="doc"></span></button>
+
+</div>
+
+<div id="screen"></div>
+
+<script>
+
+let lang="en";
+
+const text = {
+
+en:{
+title:"Easy banking 👩🏻‍🦳",
+payment:"Payment", send:"Send Money", balance:"Check Balance",
+choose:"Choose Contact", amount:"Enter Amount",
+success:"Payment Successful", calling:"Calling...",
+doctor:"Calling Doctor",
+voice:"Voice AI", call:"Call", sos:"SOS", yt:"YouTube",
+pin:"Enter PIN (1234)"
+},
+
+te:{
+title:"సులభ బ్యాంకింగ్ 👩🏻‍🦳",
+payment:"చెల్లింపు", send:"డబ్బు పంపు", balance:"బ్యాలెన్స్",
+choose:"వ్యక్తిని ఎంచుకోండి", amount:"మొత్తం నమోదు చేయండి",
+success:"చెల్లింపు పూర్తయింది", calling:"కాల్ చేస్తున్నాము",
+doctor:"డాక్టర్ కాల్",
+voice:"వాయిస్ AI", call:"కాల్", sos:"ఎమర్జెన్సీ", yt:"యూట్యూబ్",
+pin:"PIN నమోదు చేయండి (1234)"
+},
+
+hi:{
+title:"आसान बैंकिंग 👩🏻‍🦳",
+payment:"भुगतान", send:"पैसे भेजें", balance:"बैलेंस",
+choose:"व्यक्ति चुनें", amount:"राशि दर्ज करें",
+success:"भुगतान सफल", calling:"कॉल किया जा रहा है",
+doctor:"डॉक्टर को कॉल",
+voice:"वॉइस AI", call:"कॉल", sos:"आपातकाल", yt:"यूट्यूब",
+pin:"PIN दर्ज करें (1234)"
+}
+
+};
+
+// -------- LANGUAGE CHANGE --------
+
+function changeLang(l){
+    lang = l;
+
+    document.getElementById("title").innerText = text[lang].title;
+    document.getElementById("pay").innerText = text[lang].payment;
+    document.getElementById("voice").innerText = text[lang].voice;
+    document.getElementById("call").innerText = text[lang].call;
+    document.getElementById("sos").innerText = text[lang].sos;
+    document.getElementById("doc").innerText = text[lang].doctor;
+    document.getElementById("yt").innerText = text[lang].yt;
+}
+
+// -------- VOICE --------
+
+function speak(msg){
+    let s = new SpeechSynthesisUtterance(msg);
+    s.lang = (lang=="te")?"te-IN":(lang=="hi")?"hi-IN":"en-IN";
+    speechSynthesis.speak(s);
+}
+
+// -------- PAYMENT FLOW --------
+
+function openPayment(){
+document.getElementById("screen").innerHTML=`
+<div class="card">
+<h2>${text[lang].payment}</h2>
+<button onclick="sendMoney()">${text[lang].send}</button>
+<button onclick="checkBalance()">${text[lang].balance}</button>
+</div>`;
+}
+
+function sendMoney(){
+document.getElementById("screen").innerHTML=`
+<div class="card">
+<h2>${text[lang].choose}</h2>
+
+<button onclick="enterAmount('Son')">
+<img src="https://img.icons8.com/color/96/user.png"><br>Son
+</button>
+
+<button onclick="enterAmount('Daughter')">
+<img src="https://img.icons8.com/color/96/user-female.png"><br>Daughter
+</button>
+
+<button onclick="enterAmount('Friend')">
+<img src="https://img.icons8.com/color/96/user-group.png"><br>Friend
+</button>
+
+</div>`;
+}
+
+function enterAmount(name){
+let amt = prompt(text[lang].amount);
+document.getElementById("screen").innerHTML=`
+<div class="card">
+<h2>${text[lang].success}</h2>
+<p>${name} - ₹${amt}</p>
+</div>`;
+speak(text[lang].success);
+}
+
+function checkBalance(){
+let pin = prompt(text[lang].pin);
+if(pin=="1234"){
+document.getElementById("screen").innerHTML=`
+<div class="card">
+<h2>₹25,000</h2>
+</div>`;
+}
+}
+
+// -------- OTHER FEATURES --------
+
+function call(){
+document.getElementById("screen").innerHTML=`
+<div class="card">
+<h2>${text[lang].calling}</h2>
+<img src="https://img.icons8.com/color/96/user.png">
+</div>`;
+speak(text[lang].calling);
+}
+
+function sos(){
+alert(text[lang].sos);
+}
+
+function youtube(){
+window.open("https://youtube.com");
+}
+
+function doctor(){
+document.getElementById("screen").innerHTML=`
+<div class="card">
+<h2>${text[lang].doctor}</h2>
+<img src="https://img.icons8.com/color/96/doctor-male.png">
+</div>`;
+speak(text[lang].doctor);
+}
+
+// -------- VOICE AI --------
+
+function voiceAI(){
+let rec = new (window.SpeechRecognition || window.webkitSpeechRecognition)();
+rec.lang = (lang=="te")?"te-IN":(lang=="hi")?"hi-IN":"en-IN";
+rec.start();
+
+rec.onresult = function(e){
+let cmd = e.results[0][0].transcript.toLowerCase();
+
+if(cmd.includes("pay") || cmd.includes("డబ్బు") || cmd.includes("पैसे"))
+    openPayment();
+else
+    speak("Try again");
+};
+}
+
+// -------- INIT --------
+changeLang("en");
+
+</script>
+
+</body>
+</html>
+
